@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d496cdf1f433743ba8ef31cf06e38a0d, type: 3}
+  m_Name: MyCVData
+  m_EditorClassIdentifier: 
+  fullName: ESMER JABREYILOVA
+  roleTitle: Unity / WebGL Developer
+  profileAvatar: {fileID: 0}
+  skyColor: {r: 0.31, g: 0.76, b: 0.97, a: 1}
+  groundColor: {r: 0.95, g: 0.97, b: 0.99, a: 1}
+  accentColor: {r: 0.15, g: 0.65, b: 0.6, a: 1}
+  sections:
+  - title: "Hakk\u0131mda"
+    description: "### Hakk\u0131mda\n\nMerhaba, ben Esmer Cabrayilova. Bursa Uluda\u011F
+      \xDCniversitesi Bilgisayar ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi
+      b\xF6l\xFCm\xFCnde e\u011Fitimime devam ediyorum.\n\nGrafik tasar\u0131m, dijital
+      pazarlama, sosyal medya y\xF6netimi ve oyun geli\u015Ftirme alanlar\u0131na
+      ilgi duyuyorum. Teknolojiyi yarat\u0131c\u0131l\u0131kla birle\u015Ftirerek
+      yenilik\xE7i ve kullan\u0131c\u0131 odakl\u0131 projeler \xFCretmeyi seviyorum.\n\nE\u011Fitim
+      teknolojileri alan\u0131nda EduEscape, oyun geli\u015Ftirme alan\u0131nda ise
+      Magic Island gibi projelerde \xE7al\u0131\u015Fmalar ger\xE7ekle\u015Ftirdim.
+      Canva, Photopea, CapCut, mBlock, Scratch ve Visual Studio Code gibi ara\xE7larla
+      yarat\u0131c\u0131 ve dijital \xE7al\u0131\u015Fmalar geli\u015Ftiriyorum.\n\n\xD6\u011Frenmeye,
+      kendimi geli\u015Ftirmeye ve farkl\u0131 alanlarda yeni deneyimler kazanmaya
+      a\xE7\u0131k; tasar\u0131m ve teknolojiyi bir araya getiren projeler \xFCretmeyi
+      hedefleyen biriyim.\n"
+    image: {fileID: 0}
+    buttonColor: {r: 0.26, g: 0.52, b: 0.96, a: 1}
+  - title: "E\u011Fitim"
+    description: "Bursa Uluda\u011F \xDCniversitesi\n\nE\u011Fitim Fak\xFCltesi\n\n\nBilgisayar
+      ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi (B\xD6TE)\nBa\u015Flang\u0131\xE7
+      y\u0131l\u0131                               2024\n\nE\u011Fitim durumu                       
+      Devam ediyor\n\nMezuniyet tarihi                         2028"
+    image: {fileID: 0}
+    buttonColor: {r: 0.2, g: 0.66, b: 0.33, a: 1}
+  - title: "\u0130\u015F Deneyimi"
+    description: "\u0130\u015F Deneyimi\n\nProfesyonel i\u015F deneyimi\n\nKariyerimin
+      ba\u015Flang\u0131\xE7 a\u015Famas\u0131nday\u0131m. Grafik tasar\u0131m, dijital
+      i\xE7erik \xFCretimi ve e\u011Fitim teknolojileri alanlar\u0131nda bilgi ve
+      deneyimimi geli\u015Ftirmeye odaklan\u0131yorum.\n\nAkademik projelerim ve
+      topluluk \xE7al\u0131\u015Fmalar\u0131m arac\u0131l\u0131\u011F\u0131yla uygulamal\u0131
+      deneyim kazanmaya devam ediyorum."
+    image: {fileID: 0}
+    buttonColor: {r: 0.98, g: 0.74, b: 0.02, a: 1}
+  - title: Sertifikalar
+    description: "### Sertifikalar ve \xD6d\xFCller\n\n**\xD6d\xFCller**\n- Startech\u201925
+      \u2013 Etkinlik kapsam\u0131nda kazan\u0131lan \xF6d\xFCl. *(\xD6d\xFCl\xFCn
+      tam ad\u0131 eklenebilir.)*\n\n**Sertifikalar**\n- Azarbaycan Halk Dans\u0131\u2013 
+      Organizasyon 2023\n- Startech\u201925 \u2013  Organizasyon  2025"
+    image: {fileID: 0}
+    buttonColor: {r: 0.98, g: 0.74, b: 0.02, a: 1}
