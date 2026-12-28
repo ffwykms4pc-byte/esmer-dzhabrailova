@@ -79,6 +79,10 @@ public class MarvelCVUI : MonoBehaviour
     RectTransform _yetenekAlani;
     GameObject _iletisimAlani;
     GameObject _evrenAlani;
+    GameObject _girisOverlay;
+    CanvasGroup _girisGroup;
+    bool _girisKapandi = false;
+    Text _muzikBtnText;
     Text _evrenBaslikText;
     Text _evrenAciklamaText;
     Image _evrenKenar;
@@ -114,6 +118,8 @@ public class MarvelCVUI : MonoBehaviour
 
         EventSystemKontrolEt();
         _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (GetComponent<MarvelMuzik>() == null)
+            gameObject.AddComponent<MarvelMuzik>();
         HUDOlustur();
     }
 
@@ -157,6 +163,14 @@ public class MarvelCVUI : MonoBehaviour
                 float hedef = _yetenekHedefOran[i];
                 _yetenekBarDolu[i].fillAmount = Mathf.Lerp(_yetenekBarDolu[i].fillAmount, hedef, Time.deltaTime * 6f);
             }
+        }
+
+        // Giriş ekranı yumuşak kapanış
+        if (_girisKapandi && _girisGroup != null && _girisOverlay != null && _girisOverlay.activeSelf)
+        {
+            _girisGroup.alpha = Mathf.Lerp(_girisGroup.alpha, 0f, Time.deltaTime * 7f);
+            if (_girisGroup.alpha < 0.02f)
+                _girisOverlay.SetActive(false);
         }
     }
 
@@ -927,6 +941,105 @@ public class MarvelCVUI : MonoBehaviour
         _durumYazi.rectTransform.anchorMax = Vector2.one;
         _durumYazi.rectTransform.offsetMin = new Vector2(40f, 0f);
         _durumYazi.rectTransform.offsetMax = new Vector2(-18f, 0f);
+
+        // --- MÜZİK AÇ / KAPAT BUTONU (Sağ Alt) ---
+        GameObject muzikBtnObj = PanelOlustur("Btn_Muzik", canvasObj.transform,
+            new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+            new Vector2(-28f, 16f), new Vector2(150f, 38f), new Color(0.06f, 0.10f, 0.20f, 0.92f));
+        Button muzikBtn = muzikBtnObj.AddComponent<Button>();
+        ColorBlock mcb = muzikBtn.colors;
+        mcb.normalColor = new Color(0.06f, 0.10f, 0.20f, 0.92f);
+        mcb.highlightedColor = new Color(0.12f, 0.20f, 0.36f, 1f);
+        mcb.pressedColor = RenkCyan;
+        muzikBtn.colors = mcb;
+        _muzikBtnText = YaziOlustur("Label", muzikBtnObj.transform, "♪ MÜZİK: AÇIK", 12, FontStyle.Bold, RenkCyan, TextAnchor.MiddleCenter);
+        TamKapla(_muzikBtnText.rectTransform);
+        muzikBtn.onClick.AddListener(() =>
+        {
+            if (MarvelMuzik.Ornek != null)
+            {
+                MarvelMuzik.Ornek.SesiAcKapat();
+                bool sessiz = MarvelMuzik.Ornek.SessizMi;
+                _muzikBtnText.text = sessiz ? "♪ MÜZİK: KAPALI" : "♪ MÜZİK: AÇIK";
+                _muzikBtnText.color = sessiz ? RenkSolukYazi : RenkCyan;
+            }
+        });
+
+        // --- KARŞILAMA / GİRİŞ EKRANI ("Merhaba, ben Esmer") ---
+        GirisEkraniOlustur(canvasObj.transform);
+    }
+
+    void GirisEkraniOlustur(Transform canvasTransform)
+    {
+        _girisOverlay = PanelOlustur("Giris_Ekrani", canvasTransform,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+            Vector2.zero, Vector2.zero, new Color(0.02f, 0.04f, 0.09f, 0.94f));
+        _girisGroup = _girisOverlay.AddComponent<CanvasGroup>();
+        _girisGroup.alpha = 1f;
+
+        GameObject kart = PanelOlustur("Giris_Kart", _girisOverlay.transform,
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, new Vector2(680f, 410f), new Color(0.05f, 0.08f, 0.17f, 0.98f));
+
+        PanelOlustur("UstCizgi", kart.transform,
+            new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
+            Vector2.zero, new Vector2(0f, 5f), RenkKirmizi).GetComponent<Image>().raycastTarget = false;
+        PanelOlustur("AltCizgi", kart.transform,
+            new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+            Vector2.zero, new Vector2(0f, 4f), RenkCyan).GetComponent<Image>().raycastTarget = false;
+
+        Text rozet = YaziOlustur("Rozet", kart.transform, "S.H.I.E.L.D.  //  STARK LAB 3D CV", 14, FontStyle.Bold, RenkCyan, TextAnchor.MiddleCenter);
+        rozet.rectTransform.anchorMin = new Vector2(0f, 1f);
+        rozet.rectTransform.anchorMax = new Vector2(1f, 1f);
+        rozet.rectTransform.pivot = new Vector2(0.5f, 1f);
+        rozet.rectTransform.anchoredPosition = new Vector2(0f, -34f);
+        rozet.rectTransform.sizeDelta = new Vector2(-60f, 26f);
+
+        Text baslik = YaziOlustur("Baslik", kart.transform, "Merhaba, ben Esmer!", 46, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+        baslik.rectTransform.anchorMin = new Vector2(0f, 1f);
+        baslik.rectTransform.anchorMax = new Vector2(1f, 1f);
+        baslik.rectTransform.pivot = new Vector2(0.5f, 1f);
+        baslik.rectTransform.anchoredPosition = new Vector2(0f, -84f);
+        baslik.rectTransform.sizeDelta = new Vector2(-60f, 64f);
+
+        Text alt = YaziOlustur("Alt", kart.transform, "ESMER JABREYILOVA  •  UNITY & BÖTE GELİŞTİRİCİ", 16, FontStyle.Bold, RenkAltin, TextAnchor.MiddleCenter);
+        alt.rectTransform.anchorMin = new Vector2(0f, 1f);
+        alt.rectTransform.anchorMax = new Vector2(1f, 1f);
+        alt.rectTransform.pivot = new Vector2(0.5f, 1f);
+        alt.rectTransform.anchoredPosition = new Vector2(0f, -156f);
+        alt.rectTransform.sizeDelta = new Vector2(-60f, 28f);
+
+        Text aciklama = YaziOlustur("Aciklama", kart.transform,
+            "3D Marvel üssüme hoş geldin! Doktor Strange, Iron Man, Spider-Man,\nCaptain Marvel ve Captain America kartlarıyla eğitimimi, projelerimi\nve yeteneklerimi etkileşimli olarak keşfedebilirsin.",
+            16, FontStyle.Normal, RenkSolukYazi, TextAnchor.MiddleCenter);
+        aciklama.lineSpacing = 1.32f;
+        aciklama.rectTransform.anchorMin = new Vector2(0f, 1f);
+        aciklama.rectTransform.anchorMax = new Vector2(1f, 1f);
+        aciklama.rectTransform.pivot = new Vector2(0.5f, 1f);
+        aciklama.rectTransform.anchoredPosition = new Vector2(0f, -200f);
+        aciklama.rectTransform.sizeDelta = new Vector2(-80f, 92f);
+
+        GameObject baslaObj = PanelOlustur("Btn_Basla", kart.transform,
+            new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+            new Vector2(0f, 38f), new Vector2(300f, 54f), RenkKirmizi);
+        Button baslaBtn = baslaObj.AddComponent<Button>();
+        ColorBlock bcb = baslaBtn.colors;
+        bcb.normalColor = new Color(0.84f, 0.14f, 0.18f, 1f);
+        bcb.highlightedColor = new Color(0.98f, 0.24f, 0.28f, 1f);
+        bcb.pressedColor = RenkAltin;
+        baslaBtn.colors = bcb;
+
+        Text bt = YaziOlustur("Label", baslaObj.transform, "ÜSSE GİRİŞ YAP   ▶", 17, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+        TamKapla(bt.rectTransform);
+
+        baslaBtn.onClick.AddListener(() =>
+        {
+            _girisKapandi = true;
+            _girisGroup.blocksRaycasts = false;
+            _girisGroup.interactable = false;
+            if (MarvelMuzik.Ornek != null)
+                MarvelMuzik.Ornek.Baslat();
+        });
     }
 
     public void EvrenSec(int idx)
