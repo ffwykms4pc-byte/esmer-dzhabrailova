@@ -228,21 +228,17 @@ public class CVBuilderWindow : EditorWindow
         cam.transform.LookAt(new Vector3(-0.15f, 1.35f, 0.25f));
 
         UniversalAdditionalCameraData uacd = cam.GetComponent<UniversalAdditionalCameraData>();
-        if (uacd != null) uacd.renderPostProcessing = true;
+        if (uacd != null) uacd.renderPostProcessing = false;
 
         KameraOdak odak = cam.GetComponent<KameraOdak>();
         if (odak == null) odak = cam.gameObject.AddComponent<KameraOdak>();
         odak.gecisHizi = 4.5f;
         odak.paralaksGucu = 0.32f;
 
-        // Atmosfer & ortam ışığı
+        // Atmosfer & ortam ışığı (WebGL uyumlu net görünüm)
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.16f, 0.22f, 0.34f);
-        RenderSettings.fog = true;
-        RenderSettings.fogMode = FogMode.Linear;
-        RenderSettings.fogColor = ColNavyVoid;
-        RenderSettings.fogStartDistance = 18f;
-        RenderSettings.fogEndDistance = 36f;
+        RenderSettings.ambientLight = new Color(0.24f, 0.30f, 0.44f);
+        RenderSettings.fog = false;
 
         // --- ANA IŞIK ---
         Light dirLight = FindFirstObjectByType<Light>();
